@@ -62,11 +62,3 @@ fun main() {
      
      println(estudiantesEstudiosos2)
 }
-
-
-
-
-
-
-
-
