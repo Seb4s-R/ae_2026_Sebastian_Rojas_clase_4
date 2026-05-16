@@ -1,5 +1,5 @@
 // ae_2026_Sebastian_Rojas_clase_4 main.kt
-// Estructura del commit clase_4_4
+// Estructura del commit clase_4_3
 
 data class Student(
     val id: Long,
@@ -9,7 +9,7 @@ data class Student(
     val isActive: Boolean
 )
 
-fun getStudents(): List<Students>{
+fun getStudents(): List<Student>{
      val sebastian = Student(
         id = 1,
         name = "Sebastian",
@@ -45,10 +45,15 @@ fun getResult(grade: Int): String {
 }
 
 fun main() {
-    
+    // Usamos filter para filtrar los estudiantes
+    val approvedStudents = getStudents()
+        .filter { it.grade >= 7 }
+        .sortedBy { it.name }
+
+    for (student in approvedStudents) {
+        println("${student.name} esta ${getResult(student.grade)}")
+    }
 }
-
-
 
 
 
