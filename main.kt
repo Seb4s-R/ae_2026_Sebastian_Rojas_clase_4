@@ -1,5 +1,5 @@
 // ae_2026_Sebastian_Rojas_clase_4 main.kt
-// Estructura del commit clase_4_3
+// Estructura del commit clase_4_4
 
 data class Student(
     val id: Long,
@@ -9,7 +9,7 @@ data class Student(
     val isActive: Boolean
 )
 
-fun getStudents(): List<Student>{
+fun getStudents(): MutableList<Student>{
      val sebastian = Student(
         id = 1,
         name = "Sebastian",
@@ -31,7 +31,7 @@ fun getStudents(): List<Student>{
         grade = 6,
         isActive = true
         )
-       return listOf(sebastian, josue, diego)
+       return mutableListOf(sebastian, josue, diego)
 }
 
 // ↓ Es la firma de mi funcion (funtionSignature)
@@ -45,15 +45,25 @@ fun getResult(grade: Int): String {
 }
 
 fun main() {
-    // Usamos filter para filtrar los estudiantes
-    val approvedStudents = getStudents()
-        .filter { it.grade >= 7 }
-        .sortedBy { it.name }
-
-    for (student in approvedStudents) {
-        println("${student.name} esta ${getResult(student.grade)}")
+    val estudiantesEstudiosos: MutableList<Student> = mutableListOf()
+    for (student in getStudents()) {
+        if(student.grade > 7){
+            estudiantesEstudiosos.add(student)
+        }
     }
+    println(estudiantesEstudiosos)
+    
+    
+    // Todo lo anterior se puede poner en dos lineas
+    //lambda = alias y un executable
+     val estudiantesEstudiosos2: List<Student> = getStudents().filter { loQueSea -> //loQueSea es un alias
+         loQueSea.grade > 7
+     }
+     
+     println(estudiantesEstudiosos2)
 }
+
+
 
 
 
